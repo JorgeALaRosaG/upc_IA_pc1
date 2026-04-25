@@ -1,0 +1,55 @@
+@model ProductApp.Application.DTOs.ProductDTO
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+                        <dd class="col-sm-9">@(Model.Description ?? "Sin descripción")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
+                        <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Stock)</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-@(Model.Stock > 0 ? "success" : "danger")">
+                                @Model.Stock unidades
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Category)</dt>
+                        <dd class="col-sm-9">@(Model.Category ?? "Sin categoría")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CreatedAt)</dt>
+                        <dd class="col-sm-9">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.UpdatedAt)</dt>
+                        <dd class="col-sm-9">@(Model.UpdatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "No actualizado")</dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

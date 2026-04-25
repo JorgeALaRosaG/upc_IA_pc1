@@ -1,0 +1,49 @@
+@model ProductApp.Application.DTOs.ProductDTO
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4>@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>¿Está seguro?</strong> Esta acción no se puede deshacer.
+                    </div>
+                    
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+                        <dd class="col-sm-9">@(Model.Description ?? "Sin descripción")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
+                        <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Stock)</dt>
+                        <dd class="col-sm-9">@Model.Stock unidades</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Category)</dt>
+                        <dd class="col-sm-9">@(Model.Category ?? "Sin categoría")</dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Confirmar Eliminación
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
